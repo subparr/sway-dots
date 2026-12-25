@@ -46,15 +46,12 @@ if status is-interactive # Commands to run in interactive sessions can go here
     fish_add_path ~/.cargo/bin
 
     # Aliases
-    alias fm='yazi'
     alias sudo='doas'
     alias ls 'eza --icons auto'
     alias c='clear'
-    alias pacman='doas pacman'
-    alias cd..='cd ..'
     alias ..='cd ..'
     alias ...='cd ../../'
     alias ....='cd ../../../'
-    alias .....='cd ../../../'
+    alias .....='cd ../../../../'
     alias vi='nvim'
 end

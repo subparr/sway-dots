@@ -1,23 +1,26 @@
-vim.opt.number = true
-vim.opt.cursorline = true
-vim.opt.expandtab = false
-vim.opt.tabstop = 4
-vim.opt.softtabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.smarttab = true
+local opt = vim.opt
 
-vim.opt.autoindent = true
-vim.opt.smartindent = true
-vim.opt.copyindent = true
-vim.opt.preserveindent = true
+opt.number = true
+opt.cursorline = true
 
-vim.opt.clipboard = "unnamedplus"
-vim.opt.termguicolors = true
-vim.opt.showmode = false
+opt.expandtab = false
+opt.tabstop = 4
+opt.softtabstop = 4
+opt.shiftwidth = 4
+opt.smarttab = true
 
-vim.g.mapleader = " "
-vim.g.netrw_banner = 0
-vim.g.netrw_liststyle = 1
+opt.scrolloff = 5
+
+opt.autoindent = true
+opt.smartindent = true
+opt.copyindent = true
+opt.preserveindent = true
+
+opt.clipboard = 'unnamedplus'
+opt.termguicolors = true
+opt.showmode = false
+
+vim.g.mapleader = ' '
 
 local ag = vim.api.nvim_create_augroup
 
@@ -30,19 +33,8 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = 'netrw',
-    callback = function()
-        local bind = function(lhs, rhs)
-            vim.keymap.set('n', lhs, rhs, { remap = true, buffer = true })
-        end
-        bind('l', '<CR>')
-        bind('h', '-')
-    end
-})
-
-vim.api.nvim_create_autocmd('FileType', {
     pattern = 'markdown',
     callback = function()
         vim.opt_local.conceallevel = 2
-    end
+    end,
 })

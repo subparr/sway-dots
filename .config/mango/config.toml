@@ -18,13 +18,14 @@ exec_once = ["mangobar",
 			 "wl-paste --type image --watch cliphist -max-items 1 store"
 ]
 
+xwayland_persistence = 0
+
 # Window effects
 blur = 0
 
 shadows = 0
 
-border_px = 3
-border_radius = 0
+border_radius = 3
 no_radius_when_single = 0
 focused_opacity = 1.0
 unfocused_opacity = 1.0
@@ -32,7 +33,7 @@ dim_enable = 0
 
 # Animation Configuration(support type:zoom,slide)
 # tag_animation_direction: 1-horizontal,0-vertical
-animations = 1
+animations = 0
 layer_animations = 0
 
 circle_layout = ["tile", "scroller", "vertical_grid", "dwindle"] 
@@ -185,7 +186,6 @@ mouse_natural_scrolling = 0
 "SUPER+7" = "view,7,0"
 "SUPER+8" = "view,8,0"
 "SUPER+9" = "view,9,0"
-"SUPER+0" = "view,0,0"
 
 # tag: move client to the tag and focus it
 # tagsilent: move client to the tag and not focus it
@@ -289,11 +289,6 @@ tags = 4
 is_open_silent = true
 
 [[rule.window_rule]]
-app_id = "concord"
-tags = 4
-is_open_silent = true
-
-[[rule.window_rule]]
 app_id = "steam"
 tags = 5
 is_open_silent = true
@@ -306,6 +301,12 @@ is_open_silent = true
 #floating
 [[rule.window_rule]]
 title = "change wp"
+is_floating = 1
+width = 700
+height = 500
+
+[[rule.window_rule]]
+title = "filechooser"
 is_floating = 1
 width = 700
 height = 500

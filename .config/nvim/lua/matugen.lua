@@ -1,9 +1,9 @@
 local M = {}
 
-local generated_path = os.getenv("HOME") .. "/.config/nvim/generated.lua"
+local generated_path = vim.fn.stdpath('config') .. '/generated.lua'
 
 function M.source()
-    local file = io.open(generated_path, "r")
+    local file = io.open(generated_path, 'r')
     if file then
         io.close(file)
         dofile(generated_path)
@@ -26,8 +26,8 @@ end
 
 M.source()
 
-vim.api.nvim_create_autocmd("Signal", {
-    pattern = "SIGUSR1",
+vim.api.nvim_create_autocmd('Signal', {
+    pattern = 'SIGUSR1',
     callback = reload,
 })
 
